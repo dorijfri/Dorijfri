@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>نظرسنجی برای درسا</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+      padding: 30px;
+    }
+    h2 {
+      color: #333;
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      margin: 15px 0;
+    }
+    .star {
+      font-size: 40px;
+      cursor: pointer;
+      color: lightgray;
+    }
+    .star.selected {
+      color: gold;
+    }
+    input, textarea, button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 60%;
+      max-width: 400px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>از ۱ تا ۵ به درسا چه نمره‌ای میدی؟</h2>
+
+  <input type="text" id="name" placeholder="اسمتو بنویس"><br>
+
+  <div class="stars">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star" data-value="5">★</span>
+  </div>
+
+  <textarea id="note" placeholder="یادداشتتو اینجا بنویس"></textarea><br>
+
+  <button onclick="submitForm()">ارسال</button>
+
+  <p id="result" style="color:green; font-weight:bold;"></p>
+
+  <script>
+    let selectedRating = 0;
+    const stars = document.querySelectorAll('.star');
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = star.getAttribute('data-value');
+        stars.forEach(s => s.classList.remove('selected'));
+        for (let i = 0; i < selectedRating; i++) {
+          stars[i].classList.add('selected');
+        }
+      });
+    });
+
+    function submitForm() {
+      const name = document.getElementById('name').value;
+      const note = document.getElementById('note').value;
+
+      if (!name || selectedRating === 0) {
+        alert("لطفاً اسم و امتیاز رو پر کن!");
+        return;
+      }
+
+      document.getElementById('result').innerText =
+        `ممنون ${name}! نمره‌ات: ${selectedRating} ستاره.`;
+
+      console.log("اسم:", name);
+      console.log("نمره:", selectedRating);
+      console.log("یادداشت:", note);
+
+      // 🔔 اینجا می‌تونیم وصلش کنیم به ایمیل یا سرور
+    }
+  </script>
+
+</body>
+</html>
